@@ -52,8 +52,8 @@ module Focus = struct
           Option.value_map
             name_for_testing
             ~f:(fun name_for_testing ->
-              ( print_s [%message "focus effect for" name_for_testing]
-              , print_s [%message "blur effect for" name_for_testing] ))
+              ( print_s [%message "focus effect_ for" name_for_testing]
+              , print_s [%message "blur effect_ for" name_for_testing] ))
             ~default:(Ignore, Ignore)
         in
         fun _graph ->

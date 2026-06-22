@@ -222,7 +222,7 @@ val vbox_wrap
     - [intent] is used by the theme to color and style the button to indicate the intent
       of the button.
     - [tooltip] is used to display some text near the button when hovered.
-    - [on_click] contains an effect to schedule when the button is clicked
+    - [on_click] contains an effect_ to schedule when the button is clicked
 
     The unnamed string parameter is used as the label for the button *)
 val button
@@ -325,7 +325,7 @@ val tooltip'
     provide context.
 
     If [on_dismiss] is provided, the badge will have a dismiss button, which will run the
-    provided effect on click. *)
+    provided effect_ on click. *)
 val badge
   :  Theme.t
   -> ?attrs:Vdom.Attr.t list

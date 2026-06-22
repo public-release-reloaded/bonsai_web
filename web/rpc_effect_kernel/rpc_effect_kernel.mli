@@ -17,7 +17,7 @@ module On_conn_failure : sig
       For almost all polling RPCs, and most one-shot RPCs, [Surface_error_to_rpc] is
       preferable. However, with one-shot RPCs, you might then want to repeatedly retry the
       RPC until it succeeds. The [Retry_until_success] option can be useful here, but if
-      the connection never succeeds, the effect will never resolve. *)
+      the connection never succeeds, the effect_ will never resolve. *)
   type t =
     | Surface_error_to_rpc
     | Retry_until_success
@@ -100,7 +100,7 @@ module Shared_poller : sig
 end
 
 module Rpc : sig
-  (** An effect for sending a particular RPC to a particular place.
+  (** An effect_ for sending a particular RPC to a particular place.
 
       [where_to_connect] defaults to [self ~on_conn_failure:Retry_until_success]. *)
   val dispatcher
@@ -316,12 +316,12 @@ module Rpc : sig
     -> Bonsai.graph
     -> 'output Bonsai.t
 
-  (** Like [poll], but returns the poll result and querying effect separately. This allows
-      for more flexible composition and custom handling of the state. The returned effect
+  (** Like [poll], but returns the poll result and querying effect_ separately. This allows
+      for more flexible composition and custom handling of the state. The returned effect_
       can be scheduled to send/re-send the RPC.
 
-      Unlike [poll], this function does not automatically schedule the effect - no polling
-      happens unless you explicitly schedule the returned effect yourself. *)
+      Unlike [poll], this function does not automatically schedule the effect_ - no polling
+      happens unless you explicitly schedule the returned effect_ yourself. *)
   val manual_poll
     :  ?here:Stdlib.Lexing.position
     -> ?sexp_of_query:('query -> Sexp.t)
@@ -355,7 +355,7 @@ module Rpc : sig
 end
 
 module Polling_state_rpc : sig
-  (** An effect for dispatching on a particular Polling_state_rpc with a particular query.
+  (** An effect_ for dispatching on a particular Polling_state_rpc with a particular query.
       When the computation is deactivated, it asks the server to cleanup any cached data,
       so that there is no memory leak. If this cleanup fails, then
       [on_forget_client_error] is called with the error. *)
@@ -461,12 +461,12 @@ module Polling_state_rpc : sig
     -> Bonsai.graph
     -> 'output Bonsai.t
 
-  (** Like [poll], but returns the poll result and querying effect separately. This allows
-      for more flexible composition and custom handling of the state. The returned effect
+  (** Like [poll], but returns the poll result and querying effect_ separately. This allows
+      for more flexible composition and custom handling of the state. The returned effect_
       can be scheduled to send/re-send the RPC.
 
-      Unlike [poll], this function does not automatically schedule the effect - no polling
-      happens unless you explicitly schedule the returned effect yourself. *)
+      Unlike [poll], this function does not automatically schedule the effect_ - no polling
+      happens unless you explicitly schedule the returned effect_ yourself. *)
   val manual_poll
     :  ?here:Stdlib.Lexing.position
     -> ?sexp_of_query:('query -> Sexp.t)

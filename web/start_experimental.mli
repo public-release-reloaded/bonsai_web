@@ -61,7 +61,7 @@ end
 
 module Result_spec = Start_via_incr_dom.Result_spec
 
-(** [start_and_get_handle] takes a [local_ Bonsai.graph -> 'result Bonsai.t] and runs it.
+(** [start_and_get_handle] takes a [Bonsai.graph -> 'result Bonsai.t] and runs it.
 
     The first parameter to [start_and_get_handle] is a first-class module that defines a
     [view] function of type ['result -> Vdom.Node.t]. If the computation has type

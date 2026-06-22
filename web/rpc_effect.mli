@@ -36,7 +36,7 @@ module Shared_poller = Rpc_effect_kernel.Shared_poller
 module Inflight_query_id = Rpc_effect_kernel.Inflight_query_id
 
 module Rpc : sig
-  (** An effect for sending a particular RPC to a particular place.
+  (** An effect_ for sending a particular RPC to a particular place.
 
       [where_to_connect] defaults to [self ~on_conn_failure:Retry_until_success]. *)
   val dispatcher
@@ -237,12 +237,12 @@ module Rpc : sig
     -> Bonsai.graph
     -> 'output Bonsai.t
 
-  (** Like [poll], but returns the poll result and querying effect separately. This allows
-      for more flexible composition and custom handling of the state. The returned effect
+  (** Like [poll], but returns the poll result and querying effect_ separately. This allows
+      for more flexible composition and custom handling of the state. The returned effect_
       can be scheduled to send/re-send the RPC.
 
-      Unlike [poll], this function does not automatically schedule the effect - no RPCs
-      occur unless you explicitly schedule the returned effect yourself. *)
+      Unlike [poll], this function does not automatically schedule the effect_ - no RPCs
+      occur unless you explicitly schedule the returned effect_ yourself. *)
   val manual_poll
     :  ?here:Stdlib.Lexing.position
     -> ?sexp_of_query:('query -> Sexp.t)
@@ -276,7 +276,7 @@ module Rpc : sig
 end
 
 module Polling_state_rpc : sig
-  (** An effect for dispatching on a particular Polling_state_rpc with a particular query.
+  (** An effect_ for dispatching on a particular Polling_state_rpc with a particular query.
       When the computation is deactivated, it asks the server to cleanup any cached data,
       so that there is no memory leak. If this cleanup fails, then
       [on_forget_client_error] is called with the error. *)
@@ -382,12 +382,12 @@ module Polling_state_rpc : sig
     -> Bonsai.graph
     -> 'output Bonsai.t
 
-  (** Like [poll], but returns the poll result and querying effect separately. This allows
-      for more flexible composition and custom handling of the state. The returned effect
+  (** Like [poll], but returns the poll result and querying effect_ separately. This allows
+      for more flexible composition and custom handling of the state. The returned effect_
       can be scheduled to send/re-send the RPC.
 
-      Unlike [poll], this function does not automatically schedule the effect - no RPCs
-      occur unless you explicitly schedule the returned effect yourself. *)
+      Unlike [poll], this function does not automatically schedule the effect_ - no RPCs
+      occur unless you explicitly schedule the returned effect_ yourself. *)
   val manual_poll
     :  ?here:Stdlib.Lexing.position
     -> ?sexp_of_query:('query -> Sexp.t)
