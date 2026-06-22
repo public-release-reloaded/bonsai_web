@@ -143,7 +143,7 @@ module Start : sig
     val just_the_view : (Vdom.Node.t, unit, Nothing.t) t
   end
 
-  (** [start_and_get_handle] takes a [local_ Bonsai.graph -> 'result Bonsai.t] and runs
+  (** [start_and_get_handle] takes a [Bonsai.graph -> 'result Bonsai.t] and runs
       it.
 
       The first parameter to [start_and_get_handle] is a first-class module that defines a

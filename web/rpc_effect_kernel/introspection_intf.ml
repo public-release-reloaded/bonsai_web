@@ -2,7 +2,7 @@ open! Core
 open Bonsai
 open Bonsai_introspection_protocol
 
-(** This module contains functions and effects for "introspecting" rpc effect rpc's.
+(** This module contains functions and effects for "introspecting" rpc effect_ rpc's.
 
     This is how the Rpc_effect module communicates rpc information to the bonsai chrome
     extension's devtool panel. This module is meant to be used by bonsai internals and not
@@ -97,5 +97,5 @@ module No_instrospection : S = struct
 
   let trace_connection _ = ()
   let just_sent_query_with_id _ = ()
-  let time_rpc_effect ~rpc_kind:_ effect = effect
+  let time_rpc_effect ~rpc_kind:_ effect_ = effect_
 end

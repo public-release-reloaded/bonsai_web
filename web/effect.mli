@@ -14,7 +14,7 @@ module Focus : sig
 
   (** [on_effect] returns a [Vdom.Attr.t] and two [unit Effect.t]s that focus/blur the
       [Vdom.Node.t] containing the [Vdom.Attr.t]. The attr should not be used on more than
-      one [Vdom.Node.t], as only the first element will be focused/blurred when the effect
+      one [Vdom.Node.t], as only the first element will be focused/blurred when the effect_
       runs.
 
       If [prevent_scroll] is true, the browser will not scroll the element into view after

@@ -558,8 +558,8 @@ module Poll_behavior = struct
         ('response -> [ `Continue | `Stop_polling ]) Bonsai.t
 end
 
-(* This returns ONLY the state machine model and effect that returns the response. No
-   Bonsai.Edge.* APIs are used here - the effect must be manually scheduled. *)
+(* This returns ONLY the state machine model and effect_ that returns the response. No
+   Bonsai.Edge.* APIs are used here - the effect_ must be manually scheduled. *)
 let generic_polling_state_machine
   (type query response)
   ~(rpc_kind : Rpc_effect_protocol.Rpc_kind.t Bonsai.t)
@@ -674,7 +674,7 @@ let generic_polling_state_machine
     | Finished x -> Finished (Or_error.map x ~f:get_response)
   in
   let (module Rpc_effect_introspection) = !introspection in
-  let effect =
+  let effect_ =
     let path = Bonsai.path_id graph in
     let get_current_time = Bonsai.Clock.get_current_time graph in
     let%arr dispatcher
@@ -726,14 +726,14 @@ let generic_polling_state_machine
         Effect.return (Error (Error.of_string "Request aborted"))
       | Bonsai.Effect_throttling.Poll_result.Finished response -> Effect.return response
   in
-  let effect =
-    let%arr rpc_kind and effect in
-    Rpc_effect_introspection.time_rpc_effect ~rpc_kind effect
+  let effect_ =
+    let%arr rpc_kind and effect_ in
+    Rpc_effect_introspection.time_rpc_effect ~rpc_kind effect_
   in
   let%arr { last_ok_response; last_error; inflight_queries } = response
-  and effect in
+  and effect_ in
   let inflight_query = Option.map ~f:snd (Map.max_elt inflight_queries) in
-  { Poll_accumulator.last_ok_response; last_error; inflight_query }, effect
+  { Poll_accumulator.last_ok_response; last_error; inflight_query }, effect_
 ;;
 
 (* This adds scheduling (Edge APIs) on top of the accumulator API and returns a
@@ -777,7 +777,7 @@ let generic_poll_or_error
       ~here
       graph
   in
-  let effect =
+  let effect_ =
     let%arr effect_with_response in
     fun query ->
       let open Effect.Let_syntax in
@@ -785,7 +785,7 @@ let generic_poll_or_error
       let%map (_ : 'response Or_error.t) = effect_with_response query in
       ()
   in
-  (* Below are four constructs that schedule the effect to run:
+  (* Below are four constructs that schedule the effect_ to run:
 
      * [on_activate] * When the [query] changes * When the [where_to_connect] changes * On
      an interval
@@ -800,16 +800,16 @@ let generic_poll_or_error
       ~equal:equal_query
       query
       ~callback:
-        (let%arr effect in
+        (let%arr effect_ in
          fun prev query ->
            match prev with
-           | Some _ -> effect query
+           | Some _ -> effect_ query
            | None -> Effect.Ignore)
       graph
   in
   let send_rpc_effect =
-    let%arr effect and query in
-    effect query
+    let%arr effect_ and query in
+    effect_ query
   in
   let () =
     Bonsai.Edge.on_change'
@@ -860,8 +860,8 @@ let generic_poll_or_error
   in
   let () = Bonsai.Edge.lifecycle ~on_activate:send_rpc_effect graph in
   let send_rpc_effect =
-    let%arr effect and query in
-    effect query
+    let%arr effect_ and query in
+    effect_ query
   in
   let%arr poll_accumulator and send_rpc_effect in
   poll_accumulator
@@ -1550,7 +1550,7 @@ module Our_rpc = struct
     let (module Rpc_effect_introspection) = !introspection in
     let get_current_time = Bonsai.Clock.get_current_time graph in
     let path = Bonsai.path_id graph in
-    let effect =
+    let effect_ =
       let%arr dispatcher and get_current_time and path and rpc_kind in
       fun query ->
         match%bind.Effect Rpc_effect_introspection.should_record_effect with
@@ -1569,8 +1569,8 @@ module Our_rpc = struct
             ~query
             ~here
     in
-    let%arr rpc_kind and effect in
-    Rpc_effect_introspection.time_rpc_effect ~rpc_kind effect
+    let%arr rpc_kind and effect_ in
+    Rpc_effect_introspection.time_rpc_effect ~rpc_kind effect_
   ;;
 
   let dispatcher
@@ -2405,7 +2405,7 @@ module Status = struct
         graph
     in
     (* We want connection status to reset immediately, without needing to wait a frame for
-       an [on_change] to take effect. We do so with: * A [scope_model], which swaps out
+       an [on_change] to take effect_. We do so with: * A [scope_model], which swaps out
        our state immediately. * An on_change, which instructs the old, now-inactive state
        machine to reset itself back to "initial" state. *)
     let () =

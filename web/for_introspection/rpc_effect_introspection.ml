@@ -232,12 +232,12 @@ let rpc_name ~rpc_kind =
 
 let time_rpc_effect
   ~(rpc_kind : Rpc_effect_protocol.Rpc_kind.t)
-  (effect : 'query -> 'response Effect.t)
+  (effect_ : 'query -> 'response Effect.t)
   =
   let name = rpc_name ~rpc_kind in
   fun query ->
     let%bind.Effect timer = Effect.of_sync_fun Javascript_profiling.Timer.start () in
-    let%map.Effect response = effect query in
+    let%map.Effect response = effect_ query in
     let () =
       let measurement = Javascript_profiling.Timer.stop timer in
       Javascript_profiling.measure ~track:"RPC Effect" ~color:Tertiary name measurement

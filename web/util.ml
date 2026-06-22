@@ -23,8 +23,8 @@ let am_within_disabled_fieldset (event : #Dom_html.event Js.t) =
     in
     Js.to_array event##composedPath
     |> Array.exists ~f:(fun element ->
-      let tag_name = Js.Optdef.to_option element##.tagName in
-      let disabled = Js.Optdef.to_option element##.disabled in
+      let tag_name = Js.Optdef.to_option (Js.Unsafe.get element "tagName") in
+      let disabled = Js.Optdef.to_option (Js.Unsafe.get element "disabled") in
       match Option.both tag_name disabled with
       | None -> false
       | Some (tag_name, disabled) ->
