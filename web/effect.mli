@@ -78,8 +78,8 @@ val on_change_set_document_title : string Bonsai.t -> Bonsai.graph -> unit
 (** [of_js_promise] takes a JavaScript promise and converts it into a
     ['a Or_error.t Effect.t].
 
-    **Important**: This effect will only be run once even if scheduled multiple times.
-    Unlike other effects, which execute every time they are scheduled, this effect will
+    **Important**: This effect_ will only be run once even if scheduled multiple times.
+    Unlike other effects, which execute every time they are scheduled, this effect_ will
     resolve to the exact same in-memory value/reference every time it is bound/mapped.
 
     [on_exn]'s argument is (typically) a JavaScript error object. *)
@@ -90,14 +90,14 @@ val of_js_promise
 
 (** [of_js_promise_exn] takes a JavaScript promise and converts it into an [Effect.t].
 
-    **Important**: This effect will only be run once even if scheduled multiple times.
-    Unlike other effects, which execute every time they are scheduled, this effect will
+    **Important**: This effect_ will only be run once even if scheduled multiple times.
+    Unlike other effects, which execute every time they are scheduled, this effect_ will
     resolve to the exact same in-memory value/reference every time it is bound/mapped.
 
     Note that if the promise raises an exception, it will not be handled here and will not
     be caught by a try-catch block. *)
 val of_js_promise_exn : 'a. 'a Browser_js_types.js_promise Js.t -> 'a Effect.t
 
-(** [to_js_promise] immediately runs the given effect in a JavaScript promise. All
+(** [to_js_promise] immediately runs the given effect_ in a JavaScript promise. All
     exceptions must be handled directly with promises *)
 val to_js_promise : 'a. 'a Effect.t -> 'a Browser_js_types.js_promise Js.t

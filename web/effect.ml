@@ -215,12 +215,12 @@ let to_js_promise : type a. a t -> a Browser_js_types.js_promise Js.t =
     in
     Js.Unsafe.fun_call create_promise [| Js.Unsafe.inject f |]
   in
-  fun effect ->
+  fun effect_ ->
     let f ~on_resolved ~on_rejected =
       Ui_effect.Expert.eval
         ~on_exn:(fun exn -> Js_error.attach_js_backtrace exn ~force:false |> on_rejected)
         ~f:on_resolved
-        effect
+        effect_
     in
     create_js_promise ~f
 ;;
