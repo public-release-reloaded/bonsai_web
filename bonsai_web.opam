@@ -32,6 +32,7 @@ depends: [
   "ppx_css" {>= "v0.18~" & < "v0.19~"}
   "ppx_diff" {>= "v0.18~" & < "v0.19~"}
   "ppx_jane" {>= "v0.18~" & < "v0.19~"}
+  "ppx_module_timer_runtime" {>= "v0.18~" & < "v0.19~"}
   "streamable" {>= "v0.18~" & < "v0.19~"}
   "toplayer" {>= "v0.18~" & < "v0.19~"}
   "versioned_polling_state_rpc" {>= "v0.18~" & < "v0.19~"}
